@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cd2l1xey0ncki"]
+
+[ext_resource type="Script" uid="uid://bxftjeceqgkm2" path="res://TSCN/LEVELS/character_body_3d.gd" id="1_b4n5u"]
+[ext_resource type="PackedScene" uid="uid://pf8a4g5atceo" path="res://ASSETS_3D/DUNGEON/corridor-corner.glb" id="2_2yc8u"]
+[ext_resource type="PackedScene" uid="uid://by3f16vdat0e3" path="res://ASSETS_3D/DUNGEON/room-large-variation.glb" id="3_yv6bu"]
+[ext_resource type="PackedScene" uid="uid://1frkapq0rc5" path="res://ASSETS_3D/DUNGEON/corridor.glb" id="4_yv6bu"]
+[ext_resource type="PackedScene" uid="uid://rq13rd3x74cg" path="res://ASSETS_3D/DUNGEON/corridor-end.glb" id="5_u4pki"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0bbe5"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_0bbe5"]
+
+[node name="Node3D" type="Node3D" unique_id=672201406]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=2124910690]
+script = ExtResource("1_b4n5u")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=977767707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6047554, -0.3471527)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1562922354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1598238, 0)
+shape = SubResource("CapsuleShape3D_0bbe5")
+
+[node name="Auralight" type="OmniLight3D" parent="CharacterBody3D" unique_id=541538154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2675043, -0.67909366)
+light_color = Color(0.7874045, 0.6651553, 0.4425391, 1)
+light_energy = 0.1
+omni_range = 4.0
+
+[node name="Flashlight" type="SpotLight3D" parent="CharacterBody3D" unique_id=72487885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44825685, 1.2745695, -0.6282815)
+light_color = Color(0.9138119, 0.90565693, 0.80836827, 1)
+light_energy = 2.0
+light_indirect_energy = 0.5
+spot_range = 15.0
+spot_attenuation = 1.5
+spot_angle = 40.0
+spot_angle_attenuation = 2.0
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=739749317]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1390805162]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_0bbe5")
+
+[node name="corridor-corner2" parent="." unique_id=4219979 instance=ExtResource("2_2yc8u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22859716, 1.7077717e-14, 2.0277762)
+
+[node name="room-large-variation2" parent="." unique_id=1467703297 instance=ExtResource("3_yv6bu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25604415, -0.0334692, -9.961278)
+
+[node name="corridor2" parent="." unique_id=1046449227 instance=ExtResource("4_yv6bu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.768579, 2.8876456e-15, 2.0331953)
+
+[node name="corridor3" parent="." unique_id=1816998986 instance=ExtResource("4_yv6bu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75498, 2.8876456e-15, 2.037372)
+
+[node name="corridor-corner3" parent="." unique_id=717783426 instance=ExtResource("2_2yc8u")]
+transform = Transform3D(-0.99994475, 0, -0.010512246, 0, 1, 0, 0.010512246, 0, -0.99994475, -11.709336, 1.7077717e-14, 2.0493627)
+
+[node name="corridor4" parent="." unique_id=1942270661 instance=ExtResource("4_yv6bu")]
+transform = Transform3D(-0.05243475, 0, 0.9986243, 0, 1, 0, -0.9986243, 0, -0.05243475, -11.577016, 2.8876456e-15, 5.969474)
+
+[node name="corridor-end2" parent="." unique_id=1804251531 instance=ExtResource("5_u4pki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.465701, 2.8876456e-15, 9.842846)
+
+[node name="corridor-corner4" parent="." unique_id=990931952 instance=ExtResource("2_2yc8u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.473921, 1.7077717e-14, 9.869285)
