@@ -146,7 +146,7 @@ transform = Transform3D(-0.9998434, 0, -0.01769612, 0, 1, 0, 0.01769612, 0, -0.9
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.37891, 1.7077717e-14, -10.152857)
 
 [node name="corridor-wide4" parent="." unique_id=1442819633 instance=ExtResource("11_xww8c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.22275, 2.8881594e-15, -10.204539)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.282394, 2.8881594e-15, -10.204539)
 
 [node name="gate-door-window2" parent="." unique_id=856636126 instance=ExtResource("14_ap13a")]
 transform = Transform3D(-0.14400917, 0, 0.98957634, 0, 1, 0, -0.98957634, 0, -0.14400917, 67.314415, -0.20721292, -10.599395)

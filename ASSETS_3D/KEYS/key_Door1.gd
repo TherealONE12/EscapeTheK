@@ -5,7 +5,8 @@ extends Node3D
 @onready var doorBlock := $"../gate-door-window2/StaticBody3D"
 @onready var door := $"../gate-door-window2/AnimationPlayer2"
 
-var up = false
+var t := 0.0
+@onready var base_y: float = key.global_position.y
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,14 +15,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if key.global_position.y > 1.1 and not up:
-		key.global_position.y = global_position.y - 0.1
-		if key.global_position.y < 0.75:
-			up = true
-	else:
-		key.global_position.y = global_position.y + 0.1
-		if key.global_position.y > 1.5:
-			up = false
+	t += delta
+	key.global_position.y = base_y + sin(t * 2.0) * 0.375 # go up and down
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
