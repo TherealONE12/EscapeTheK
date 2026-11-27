@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cgiyc5norw1bt" path="res://ASSETS_3D/DUNGEON/corridor-transition.glb" id="6_btnln"]
 [ext_resource type="PackedScene" uid="uid://b4i3vbbfqvxt7" path="res://ASSETS_3D/DUNGEON/corridor-wide-intersection.glb" id="7_qwiyf"]
 [ext_resource type="PackedScene" uid="uid://8w5l3pubvudi" path="res://ASSETS_3D/DUNGEON/gate-metal-bars.glb" id="8_ngqt5"]
+[ext_resource type="PackedScene" uid="uid://d3p0i04vk8ejj" path="res://ASSETS_3D/DUNGEON/gate-without-metal-bars.glb" id="9_bmqg6"]
 [ext_resource type="PackedScene" uid="uid://b8u162u8get1b" path="res://ASSETS_3D/DUNGEON/room-small.glb" id="9_gdqme"]
 [ext_resource type="PackedScene" uid="uid://y3c67y27duxy" path="res://ASSETS_3D/DUNGEON/template-wall.glb" id="10_xww8c"]
 [ext_resource type="PackedScene" uid="uid://biwnb6uksih6k" path="res://ASSETS_3D/DUNGEON/corridor-wide.glb" id="11_xww8c"]
@@ -18,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://tsp1pd36rfvj" path="res://ASSETS_3D/DUNGEON/corridor-wide-end.glb" id="15_hb5g7"]
 [ext_resource type="PackedScene" uid="uid://75ukya0rq80p" path="res://ASSETS_3D/KEYS/key.glb" id="16_6jvk2"]
 [ext_resource type="Script" uid="uid://d3f06uuxn77k8" path="res://ASSETS_3D/KEYS/key_Door1.gd" id="17_4s83d"]
+[ext_resource type="Script" uid="uid://crtg40d0cyc8m" path="res://ASSETS_3D/KEYS/key_Door2.gd" id="20_dyteg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0bbe5"]
 
@@ -101,7 +103,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.122446, 1.7077717e-14, -9.
 [node name="corridor-transition3" parent="." unique_id=891286146 instance=ExtResource("6_btnln")]
 transform = Transform3D(-0.026775183, 0, 0.9996415, 0, 1, 0, -0.9996415, 0, -0.026775183, 22.18151, 1.7077717e-14, -4.133725)
 
-[node name="gate-metal-bars2" parent="." unique_id=793278990 instance=ExtResource("8_ngqt5")]
+[node name="gate-metal-bars" parent="." unique_id=793278990 instance=ExtResource("8_ngqt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.326843, 0, 2.3278642)
+
+[node name="gate-metal-bars-open" parent="." unique_id=1523434831 instance=ExtResource("9_bmqg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.326843, 0, 2.3278642)
 
 [node name="room-small2" parent="." unique_id=277038989 instance=ExtResource("9_gdqme")]
@@ -185,4 +190,14 @@ script = ExtResource("17_4s83d")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Key_Door1/Area3D" unique_id=1200839605]
 shape = SubResource("BoxShape3D_0bbe5")
 
+[node name="Key_Door2" parent="." unique_id=717389041 instance=ExtResource("16_6jvk2")]
+transform = Transform3D(-0.031109009, 0.999516, 0, -0.999516, -0.031109009, 0, 0, 0, 1, 25.583328, 1.0417967, -10.719465)
+script = ExtResource("20_dyteg")
+
+[node name="Area3D" type="Area3D" parent="Key_Door2" unique_id=2110076286]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Key_Door2/Area3D" unique_id=1019235799]
+shape = SubResource("BoxShape3D_0bbe5")
+
 [connection signal="body_entered" from="Key_Door1/Area3D" to="Key_Door1" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Key_Door2/Area3D" to="Key_Door2" method="_on_area_3d_body_entered"]
