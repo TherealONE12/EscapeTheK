@@ -1,41 +1,13 @@
 [gd_scene format=3 uid="uid://cd2l1xey0ncki"]
 
+[ext_resource type="Script" uid="uid://bnc6bknbvejli" path="res://Soundloop.gd" id="1_aq3ea"]
 [ext_resource type="Script" uid="uid://bxftjeceqgkm2" path="res://TSCN/LEVELS/character_body_3d.gd" id="1_b4n5u"]
-[ext_resource type="PackedScene" uid="uid://pf8a4g5atceo" path="res://ASSETS_3D/DUNGEON/corridor-corner.glb" id="2_2yc8u"]
-[ext_resource type="PackedScene" uid="uid://by3f16vdat0e3" path="res://ASSETS_3D/DUNGEON/room-large-variation.glb" id="3_yv6bu"]
-[ext_resource type="PackedScene" uid="uid://1frkapq0rc5" path="res://ASSETS_3D/DUNGEON/corridor.glb" id="4_yv6bu"]
-[ext_resource type="PackedScene" uid="uid://rq13rd3x74cg" path="res://ASSETS_3D/DUNGEON/corridor-end.glb" id="5_u4pki"]
-[ext_resource type="PackedScene" uid="uid://cgiyc5norw1bt" path="res://ASSETS_3D/DUNGEON/corridor-transition.glb" id="6_btnln"]
-[ext_resource type="PackedScene" uid="uid://b4i3vbbfqvxt7" path="res://ASSETS_3D/DUNGEON/corridor-wide-intersection.glb" id="7_qwiyf"]
-[ext_resource type="PackedScene" uid="uid://8w5l3pubvudi" path="res://ASSETS_3D/DUNGEON/gate-metal-bars.glb" id="8_ngqt5"]
-[ext_resource type="PackedScene" uid="uid://d3p0i04vk8ejj" path="res://ASSETS_3D/DUNGEON/gate-without-metal-bars.glb" id="9_bmqg6"]
-[ext_resource type="PackedScene" uid="uid://b8u162u8get1b" path="res://ASSETS_3D/DUNGEON/room-small.glb" id="9_gdqme"]
-[ext_resource type="PackedScene" uid="uid://y3c67y27duxy" path="res://ASSETS_3D/DUNGEON/template-wall.glb" id="10_xww8c"]
-[ext_resource type="PackedScene" uid="uid://biwnb6uksih6k" path="res://ASSETS_3D/DUNGEON/corridor-wide.glb" id="11_xww8c"]
-[ext_resource type="PackedScene" uid="uid://cfs0j8125phc6" path="res://ASSETS_3D/DUNGEON/corridor-wide-corner.glb" id="12_3dc6l"]
-[ext_resource type="Animation" uid="uid://c4dngplaiq7p2" path="res://ANIMATIONS/DOOR/WINDOW/door_with_window.res" id="14_4s83d"]
-[ext_resource type="PackedScene" uid="uid://cawkiy27uqs1w" path="res://ASSETS_3D/DUNGEON/gate-door-window.glb" id="14_ap13a"]
-[ext_resource type="PackedScene" uid="uid://ch58juuwxr34o" path="res://ASSETS_3D/DUNGEON/corridor-wide-junction.glb" id="14_hb5g7"]
-[ext_resource type="PackedScene" uid="uid://tsp1pd36rfvj" path="res://ASSETS_3D/DUNGEON/corridor-wide-end.glb" id="15_hb5g7"]
-[ext_resource type="PackedScene" uid="uid://75ukya0rq80p" path="res://ASSETS_3D/KEYS/key.glb" id="16_6jvk2"]
-[ext_resource type="Script" uid="uid://d3f06uuxn77k8" path="res://ASSETS_3D/KEYS/key_Door1.gd" id="17_4s83d"]
-[ext_resource type="Script" uid="uid://crtg40d0cyc8m" path="res://ASSETS_3D/KEYS/key_Door2.gd" id="20_dyteg"]
+[ext_resource type="PackedScene" uid="uid://d1t3a6ftiiwa5" path="res://ASSETS_3D/FLASHLIGHT/SM_Flashlight_hi.glb" id="2_pdst2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0bbe5"]
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_0bbe5"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_qscog"]
-size = Vector3(2.876892, 5.0734253, 0.30480957)
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_bmqg6"]
-_data = {
-&"door_with_window": ExtResource("14_4s83d")
-}
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_0bbe5"]
-
 [node name="Node3D" type="Node3D" unique_id=672201406]
+script = ExtResource("1_aq3ea")
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=2124910690]
 transform = Transform3D(0.010050207, 0, 0.99994946, 0, 1, 0, -0.99994946, 0, 0.010050207, 100.95115, 0, -24.709003)
@@ -43,6 +15,27 @@ script = ExtResource("1_b4n5u")
 
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=977767707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6047554, -0.3471527)
+
+[node name="Flashlight" type="SpotLight3D" parent="CharacterBody3D/Camera3D" unique_id=72487885]
+transform = Transform3D(1.0000001, 0, 9.313226e-10, 0, 1, 0, 0, 0, 1.0000001, 0.6502571, -0.33219135, -0.5646286)
+light_color = Color(0.9138119, 0.90565693, 0.80836827, 1)
+light_energy = 2.0
+light_indirect_energy = 0.5
+spot_range = 15.0
+spot_attenuation = 1.5
+spot_angle = 40.0
+spot_angle_attenuation = 2.0
+
+[node name="SM_Flashlight_hi2" parent="CharacterBody3D/Camera3D" unique_id=1813303619 instance=ExtResource("2_pdst2")]
+transform = Transform3D(-0.008636441, 0, 0.39990675, 0, 0.4, 0, -0.39990675, 0, -0.00863644, 0.44826317, -0.3301859, -0.2811203)
+
+[node name="PlayerBehind" type="AudioStreamPlayer3D" parent="CharacterBody3D/Camera3D" unique_id=2009073990]
+transform = Transform3D(1.0000001, 0, 9.313226e-10, 0, 1, 0, 0, 0, 1.0000001, 0.036245346, -0.12072468, 0.9440689)
+
+[node name="Label3D" type="Label3D" parent="CharacterBody3D/Camera3D" unique_id=997080767]
+transform = Transform3D(1, 0, 1.8626451e-09, 0, 1, 0, -9.313226e-10, 0, 1, -0.60113144, 0.24682283, -0.79839325)
+font_size = 12
+outline_size = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1562922354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1598238, 0)
@@ -54,150 +47,6 @@ light_color = Color(0.7874045, 0.6651553, 0.4425391, 1)
 light_energy = 0.1
 omni_range = 4.0
 
-[node name="Flashlight" type="SpotLight3D" parent="CharacterBody3D" unique_id=72487885]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44825685, 1.2745695, -0.6282815)
-light_color = Color(0.9138119, 0.90565693, 0.80836827, 1)
-light_energy = 2.0
-light_indirect_energy = 0.5
-spot_range = 15.0
-spot_attenuation = 1.5
-spot_angle = 40.0
-spot_angle_attenuation = 2.0
-
-[node name="Floor" type="StaticBody3D" parent="." unique_id=739749317]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1390805162]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
-shape = SubResource("WorldBoundaryShape3D_0bbe5")
-
-[node name="corridor-corner2" parent="." unique_id=4219979 instance=ExtResource("2_2yc8u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22859716, 1.7077717e-14, 2.0277762)
-
-[node name="room-large-variation2" parent="." unique_id=1467703297 instance=ExtResource("3_yv6bu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25604415, -0.0334692, -9.961278)
-
-[node name="corridor2" parent="." unique_id=1046449227 instance=ExtResource("4_yv6bu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.768579, 2.8876456e-15, 2.0331953)
-
-[node name="corridor3" parent="." unique_id=1816998986 instance=ExtResource("4_yv6bu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75498, 2.8876456e-15, 2.037372)
-
-[node name="corridor-corner3" parent="." unique_id=717783426 instance=ExtResource("2_2yc8u")]
-transform = Transform3D(-0.99994475, 0, -0.010512246, 0, 1, 0, 0.010512246, 0, -0.99994475, -11.709336, 1.7077717e-14, 2.0493627)
-
-[node name="corridor4" parent="." unique_id=1942270661 instance=ExtResource("4_yv6bu")]
-transform = Transform3D(-0.05243475, 0, 0.9986243, 0, 1, 0, -0.9986243, 0, -0.05243475, -11.577016, 2.8876456e-15, 5.969474)
-
-[node name="corridor-end2" parent="." unique_id=1804251531 instance=ExtResource("5_u4pki")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.465701, 2.8876456e-15, 9.842846)
-
-[node name="corridor-corner4" parent="." unique_id=990931952 instance=ExtResource("2_2yc8u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.473921, 1.7077717e-14, 9.869285)
-
-[node name="corridor-transition2" parent="." unique_id=1243537878 instance=ExtResource("6_btnln")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.147987, 1.7077717e-14, -9.978505)
-
-[node name="corridor-wide-intersection2" parent="." unique_id=1138719008 instance=ExtResource("7_qwiyf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.122446, 1.7077717e-14, -9.981449)
-
-[node name="corridor-transition3" parent="." unique_id=891286146 instance=ExtResource("6_btnln")]
-transform = Transform3D(-0.026775183, 0, 0.9996415, 0, 1, 0, -0.9996415, 0, -0.026775183, 22.18151, 1.7077717e-14, -4.133725)
-
-[node name="gate-metal-bars" parent="." unique_id=793278990 instance=ExtResource("8_ngqt5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.326843, 0, 2.3278642)
-
-[node name="gate-metal-bars-open" parent="." unique_id=1523434831 instance=ExtResource("9_bmqg6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.326843, 0, 2.3278642)
-
-[node name="room-small2" parent="." unique_id=277038989 instance=ExtResource("9_gdqme")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.355444, 1.7077717e-14, 7.790517)
-
-[node name="template-wall2" parent="." unique_id=989891034 instance=ExtResource("10_xww8c")]
-transform = Transform3D(-0.030635495, 0, 0.9995306, 0, 1, 0, -0.9995306, 0, -0.030635495, 28.792889, 2.8876456e-15, 8.000743)
-
-[node name="template-wall3" parent="." unique_id=1860998001 instance=ExtResource("10_xww8c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.969032, 2.8876456e-15, 13.948115)
-
-[node name="template-wall4" parent="." unique_id=1851860298 instance=ExtResource("10_xww8c")]
-transform = Transform3D(0.0602176, 0, -0.9981853, 0, 1, 0, 0.9981853, 0, 0.0602176, 15.985439, 2.8876456e-15, 8.1085415)
-
-[node name="corridor-wide2" parent="." unique_id=1151137795 instance=ExtResource("11_xww8c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.979551, 2.8881594e-15, -9.983807)
-
-[node name="corridor-wide-corner2" parent="." unique_id=1457117514 instance=ExtResource("12_3dc6l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.76468, 1.7077717e-14, -9.994137)
-
-[node name="corridor-wide-corner3" parent="." unique_id=1264652880 instance=ExtResource("12_3dc6l")]
-transform = Transform3D(-0.99999, 0, 0.0044755414, 0, 1, 0, -0.0044755414, 0, -0.99999, 37.79258, -0.018642902, -17.92754)
-
-[node name="corridor-wide-corner4" parent="." unique_id=644060183 instance=ExtResource("12_3dc6l")]
-transform = Transform3D(0.0089223515, 0, 0.99996024, 0, 1, 0, -0.99996024, 0, 0.0089223515, 45.791958, 1.7077717e-14, -17.860281)
-
-[node name="corridor-wide-corner5" parent="." unique_id=910176350 instance=ExtResource("12_3dc6l")]
-transform = Transform3D(-0.0057669994, 0, -0.9999834, 0, 1, 0, 0.9999834, 0, -0.0057669994, 45.729374, 0.028382778, -9.931667)
-
-[node name="corridor-wide3" parent="." unique_id=1893660539 instance=ExtResource("11_xww8c")]
-transform = Transform3D(0.99985635, 0, 0.01694789, 0, 1, 0, -0.01694789, 0, 0.99985635, 53.624416, 2.8881594e-15, -9.915651)
-
-[node name="corridor-transition4" parent="." unique_id=33555215 instance=ExtResource("6_btnln")]
-transform = Transform3D(-0.9998434, 0, -0.01769612, 0, 1, 0, 0.01769612, 0, -0.9998434, 59.5607, 1.7077717e-14, -10.025825)
-
-[node name="corridor-transition5" parent="." unique_id=567518672 instance=ExtResource("6_btnln")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.37891, 1.7077717e-14, -10.152857)
-
-[node name="corridor-wide4" parent="." unique_id=1442819633 instance=ExtResource("11_xww8c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.282394, 2.8881594e-15, -10.204539)
-
-[node name="gate-door-window2" parent="." unique_id=856636126 instance=ExtResource("14_ap13a")]
-transform = Transform3D(-0.14400917, 0, 0.98957634, 0, 1, 0, -0.98957634, 0, -0.14400917, 67.314415, -0.20721292, -10.599395)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="gate-door-window2" unique_id=721286397]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="gate-door-window2/StaticBody3D" unique_id=161135352]
-transform = Transform3D(1.0000564, 0, 1.3038516e-07, 0, 1, 0, -1.3038516e-07, 0, 1.0000564, 0.00381279, 2.0367126, 0.34760284)
-shape = SubResource("BoxShape3D_qscog")
-
-[node name="AnimationPlayer2" type="AnimationPlayer" parent="gate-door-window2" unique_id=902964550]
-libraries/ = SubResource("AnimationLibrary_bmqg6")
-
-[node name="corridor-wide-junction2" parent="." unique_id=1617531186 instance=ExtResource("14_hb5g7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.25165, 1.7077717e-14, -10.149925)
-
-[node name="corridor-wide-corner6" parent="." unique_id=1445613262 instance=ExtResource("12_3dc6l")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 85.224236, -4.7683713e-07, -18.131727)
-
-[node name="corridor-wide-end2" parent="." unique_id=613002920 instance=ExtResource("15_hb5g7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.2993, 2.8881596e-15, -18.126665)
-
-[node name="corridor-wide-corner7" parent="." unique_id=139282970 instance=ExtResource("12_3dc6l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.205315, 1.7077717e-14, -10.146509)
-
-[node name="corridor-wide5" parent="." unique_id=1409793091 instance=ExtResource("11_xww8c")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 93.25079, 2.8881594e-15, -18.12833)
-
-[node name="corridor-wide-corner8" parent="." unique_id=268728668 instance=ExtResource("12_3dc6l")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 93.201065, 1.7077717e-14, -24.580444)
-
-[node name="corridor-wide-end3" parent="." unique_id=1028435893 instance=ExtResource("15_hb5g7")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 100.77046, 2.8881596e-15, -24.531267)
-
-[node name="Key_Door1" parent="." unique_id=877816085 instance=ExtResource("16_6jvk2")]
-transform = Transform3D(-0.0035937193, 0.99999356, 0, -0.99999356, -0.0035937193, 0, 0, 0, 1, 77.98989, 1.2502664, -18.013391)
-script = ExtResource("17_4s83d")
-
-[node name="Area3D" type="Area3D" parent="Key_Door1" unique_id=493491792]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Key_Door1/Area3D" unique_id=1200839605]
-shape = SubResource("BoxShape3D_0bbe5")
-
-[node name="Key_Door2" parent="." unique_id=717389041 instance=ExtResource("16_6jvk2")]
-transform = Transform3D(-0.031109009, 0.999516, 0, -0.999516, -0.031109009, 0, 0, 0, 1, 25.583328, 1.0417967, -10.719465)
-script = ExtResource("20_dyteg")
-
-[node name="Area3D" type="Area3D" parent="Key_Door2" unique_id=2110076286]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Key_Door2/Area3D" unique_id=1019235799]
-shape = SubResource("BoxShape3D_0bbe5")
-
-[connection signal="body_entered" from="Key_Door1/Area3D" to="Key_Door1" method="_on_area_3d_body_entered"]
-[connection signal="body_entered" from="Key_Door2/Area3D" to="Key_Door2" method="_on_area_3d_body_entered"]
+[node name="AudioListener3D" type="AudioListener3D" parent="CharacterBody3D" unique_id=1192289884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.042251587, 1.5731132, 0.0004196167)
+doppler_tracking = 2

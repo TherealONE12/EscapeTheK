@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b2ts08st4hi3v"]
+
+[ext_resource type="PackedScene" uid="uid://b4i3vbbfqvxt7" path="res://ASSETS_3D/DUNGEON/corridor-wide-intersection.glb" id="1_vqbwh"]
+
+[node name="Node3D" type="Node3D" unique_id=233489860]
+
+[node name="corridor-wide-intersection2" parent="." unique_id=1363166590 instance=ExtResource("1_vqbwh")]
+
+[node name="EndMarker-wide1" type="Marker3D" parent="." unique_id=858619499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="EndMarker-wide2" type="Marker3D" parent="." unique_id=105388451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="EndMarker-wide3" type="Marker3D" parent="." unique_id=355858253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="EndMarker-wide4" type="Marker3D" parent="." unique_id=672905467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)

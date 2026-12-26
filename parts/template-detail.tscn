@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://l64b2sl76mq4"]
+
+[ext_resource type="PackedScene" uid="uid://03bc2xghlv3" path="res://ASSETS_3D/DUNGEON/template-detail.glb" id="1_fg454"]
+
+[node name="Node3D" type="Node3D" unique_id=1780928897]
+
+[node name="template-detail2" parent="." unique_id=241767394 instance=ExtResource("1_fg454")]
+
+[node name="Object-middel" type="Marker3D" parent="." unique_id=1934025754]

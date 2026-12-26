@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bn6lebg022pv"]
+
+[ext_resource type="PackedScene" uid="uid://wcrkcp1scgqn" path="res://ASSETS_3D/DUNGEON/corridor-junction.glb" id="1_bcnqa"]
+
+[node name="Node3D" type="Node3D" unique_id=594189904]
+
+[node name="corridor-junction2" parent="." unique_id=974740293 instance=ExtResource("1_bcnqa")]
+
+[node name="EndMarker1" type="Marker3D" parent="." unique_id=2084735528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="EndMarker2" type="Marker3D" parent="." unique_id=797417370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="EndMarker3" type="Marker3D" parent="." unique_id=1595380129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)

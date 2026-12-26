@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://14ambusngssy"]
+
+[ext_resource type="PackedScene" uid="uid://dvvh5m5fds3ap" path="res://ASSETS_3D/DUNGEON/room-wide.glb" id="1_v86jo"]
+
+[node name="Node3D" type="Node3D" unique_id=2086859287]
+
+[node name="room-wide2" parent="." unique_id=1110248252 instance=ExtResource("1_v86jo")]
+
+[node name="EndMarker-room1" type="Marker3D" parent="." unique_id=500638465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+
+[node name="EndMarker-room2" type="Marker3D" parent="." unique_id=620349163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="EndMarker-room3" type="Marker3D" parent="." unique_id=346599124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="EndMarker-room4" type="Marker3D" parent="." unique_id=1739501261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)

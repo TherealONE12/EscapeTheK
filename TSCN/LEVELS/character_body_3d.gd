@@ -1,10 +1,14 @@
 extends CharacterBody3D
 
-@onready var flashlight := $Flashlight
+@onready var flashlight := $Camera3D/Flashlight
+@onready var camera := $Camera3D
+@export var sensitivity = 0.01
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
+func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -28,5 +32,16 @@ func _physics_process(delta: float) -> void:
 		flashlight.light_energy = 2
 	elif Input.is_action_just_pressed("flashlight") and flashlight.light_energy == 2:
 		flashlight.light_energy = 0
+		
+	
 	move_and_slide()
 	
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		rotate_y(-event.relative.x * sensitivity)
+		camera.rotate_x(-event.relative.y * sensitivity)
+		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

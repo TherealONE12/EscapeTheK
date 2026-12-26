@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://vu3mqy3v6wic"]
+
+[ext_resource type="PackedScene" uid="uid://cgiyc5norw1bt" path="res://ASSETS_3D/DUNGEON/corridor-transition.glb" id="1_x6eah"]
+
+[node name="Node3D" type="Node3D" unique_id=699333979]
+
+[node name="corridor-transition2" parent="." unique_id=1243537878 instance=ExtResource("1_x6eah")]
+
+[node name="EndMarker-wide1" type="Marker3D" parent="." unique_id=1974696924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="EndMarker1" type="Marker3D" parent="." unique_id=1994271025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)

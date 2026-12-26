@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dxq7haorwhl6y"]
+
+[ext_resource type="PackedScene" uid="uid://bsm7cwdoi78xv" path="res://ASSETS_3D/DUNGEON/template-floor-detail-a.glb" id="1_s0eq1"]
+
+[node name="Node3D" type="Node3D" unique_id=402843980]
+
+[node name="template-floor-detail-a2" parent="." unique_id=605223410 instance=ExtResource("1_s0eq1")]
+
+[node name="EndMarker-floor-small1" type="Marker3D" parent="." unique_id=582050305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="EndMarker-floor-small2" type="Marker3D" parent="." unique_id=1256325284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="EndMarker-floor-small3" type="Marker3D" parent="." unique_id=159846804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="EndMarker-floor-small4" type="Marker3D" parent="." unique_id=1901459804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)

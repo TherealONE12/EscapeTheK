@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dsf7iwllxjx08"]
+
+[ext_resource type="PackedScene" uid="uid://d1k6jia70me63" path="res://ASSETS_3D/DUNGEON/template-wall-detail-a.glb" id="1_gsiff"]
+
+[node name="Node3D" type="Node3D" unique_id=2144484350]
+
+[node name="template-wall-detail-a2" parent="." unique_id=1973029299 instance=ExtResource("1_gsiff")]
+
+[node name="WallMarker" type="Marker3D" parent="." unique_id=1677571965]

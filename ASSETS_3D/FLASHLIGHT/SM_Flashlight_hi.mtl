@@ -1,0 +1,9 @@
+# SM_Flashlight_hi, exported by TextureCraft
+
+newmtl Default
+Kd 1 1 1
+map_Kd SM_Flashlight_hi_Default_BaseColor.png
+map_Pr SM_Flashlight_hi_Default_Roughness.png
+map_Pm SM_Flashlight_hi_Default_Metallic.png
+norm SM_Flashlight_hi_Default_Normal.png
+map_Bump SM_Flashlight_hi_Default_Normal.png

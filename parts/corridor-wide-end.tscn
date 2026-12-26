@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://1j6ty0doedbp"]
+
+[ext_resource type="PackedScene" uid="uid://tsp1pd36rfvj" path="res://ASSETS_3D/DUNGEON/corridor-wide-end.glb" id="1_x1mq3"]
+
+[node name="Node3D" type="Node3D" unique_id=578057627]
+
+[node name="corridor-wide-end2" parent="." unique_id=230102987 instance=ExtResource("1_x1mq3")]
+
+[node name="EndMarker-wide1" type="Marker3D" parent="." unique_id=2030745174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)

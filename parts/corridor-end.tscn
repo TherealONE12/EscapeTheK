@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cufvr4evj14oe"]
+
+[ext_resource type="Script" uid="uid://c4da8ik1sm3ms" path="res://parts/corridor_corner_2.gd" id="1_4xqx2"]
+[ext_resource type="PackedScene" uid="uid://rq13rd3x74cg" path="res://ASSETS_3D/DUNGEON/corridor-end.glb" id="1_douq6"]
+
+[node name="Node3D" type="Node3D" unique_id=1982907078]
+script = ExtResource("1_4xqx2")
+
+[node name="corridor-end2" parent="." unique_id=803880564 instance=ExtResource("1_douq6")]
+
+[node name="EndMarker1" type="Marker3D" parent="." unique_id=824820591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
